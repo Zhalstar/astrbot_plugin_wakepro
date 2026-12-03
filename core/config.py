@@ -12,8 +12,6 @@ from astrbot.core.config.astrbot_config import AstrBotConfig
 from astrbot.core.star.context import Context
 from astrbot.core.utils.astrbot_path import get_astrbot_plugin_path
 
-from .model import WakeType
-
 
 class ConfigNode:
     _SCHEMA_CACHE: dict[type, dict[str, type]] = {}
@@ -97,30 +95,20 @@ class PipelineConfig(ConfigNode):
     blacklist: list[str]
     blacklist_steps: list[str]
 
-    def __init__(self, data: MutableMapping[str, Any]):
-        super().__init__(data)
-        self._steps = self._parse_steps(self.steps)
-        self._whitelist_steps = self._parse_steps(self.whitelist_steps)
-        self._blacklist_steps = self._parse_steps(self.blacklist_steps)
-
-    @staticmethod
-    def _parse_steps(steps: list[str]) -> set[str]:
-        return {name.split("(", 1)[0].strip() for name in steps if name.strip()}
-
     @staticmethod
     def _contains_target(targets: list[str], *values: str) -> bool:
         return any(value and value in targets for value in values)
 
     def is_enabled_step(self, step_name: str) -> bool:
-        return step_name in self._steps
+        return step_name in self.steps
 
     def in_whitelist(self, step_name: str, *values: str) -> bool:
-        return step_name in self._whitelist_steps and self._contains_target(
+        return step_name in self.whitelist_steps and self._contains_target(
             self.whitelist, *values
         )
 
     def in_blacklist(self, step_name: str, *values: str) -> bool:
-        return step_name in self._blacklist_steps and self._contains_target(
+        return step_name in self.blacklist_steps and self._contains_target(
             self.blacklist, *values
         )
 
@@ -159,14 +147,6 @@ class ProlongConfig(ConfigNode):
     seconds: float
     max_count: int
 
-    def __init__(self, data: MutableMapping[str, Any]):
-        super().__init__(data)
-        self._activation_types = {
-            WakeType(name.split("(", 1)[0].strip())
-            for name in self.activation
-            if name.strip()
-        }
-
 
 class WakeConfig(ConfigNode):
     similar: float
@@ -203,12 +183,6 @@ class DebounceConfig(ConfigNode):
     max_merge_count: int
     message_types: list[str]
 
-    def __init__(self, data: MutableMapping[str, Any]):
-        super().__init__(data)
-        self._message_types = {
-            name.split("(", 1)[0].strip() for name in self.message_types if name.strip()
-        }
-
 
 class PluginConfig(ConfigNode):
     pipeline: PipelineConfig
@@ -230,6 +204,23 @@ class PluginConfig(ConfigNode):
         self.admins_id: list[str] = context.get_config().get("admins_id", [])
         self.plugin_dir = Path(get_astrbot_plugin_path()) / self._plugin_name
         self.block_words_file = self.plugin_dir / "block_words.json"
+
+        # Migrate saved selections to the keys used by the WebUI options.
+        selections_changed = False
+        for selections in (
+            self.pipeline.steps,
+            self.pipeline.whitelist_steps,
+            self.pipeline.blacklist_steps,
+            self.debounce.message_types,
+            self.prolong.activation,
+        ):
+            keys = [value.partition("(")[0].strip() for value in selections]
+            if keys != selections:
+                selections[:] = keys
+                selections_changed = True
+        if selections_changed:
+            self.save_config()
+
         self._normalize_whitelist()
         self._normalize_block_words()
 

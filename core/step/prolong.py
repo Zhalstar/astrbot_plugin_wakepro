@@ -34,7 +34,7 @@ class ProlongStep(BaseStep):
             for prefix in self.config.wake_prefix
         ):
             ctx.wake_types.add(WakeType.PREFIX)
-        if ctx.wake_types & self.cfg._activation_types:
+        if not ctx.wake_types.isdisjoint(self.cfg.activation):
             ctx.member.can_prolong = True
             ctx.member.prolong_count = 0
             ctx.member.last_reply = 0.0

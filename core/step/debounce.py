@@ -85,7 +85,7 @@ class DebounceStep(BaseStep):
             return
         if not ctx.debounce_follow_up:
             message_type = self._detect_message_type(ctx)
-            if message_type not in self.cfg._message_types:
+            if message_type not in self.cfg.message_types:
                 return
         if not self._should_continue_listening(ctx.debounce_merged_count):
             return

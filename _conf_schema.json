@@ -8,25 +8,36 @@
                 "description": "启用的步骤",
                 "hint": "勾选表示启用该步骤，执行顺序已强制固定为：阻塞判断 -> 指令屏蔽 -> 消息防抖 -> 提及唤醒 -> 唤醒延长 -> 智能唤醒 -> JEV唤醒 -> 沉默检测",
                 "type": "list",
+                "render_type": "checkbox",
                 "options": [
-                    "block(阻塞判断)",
-                    "command(指令屏蔽)",
-                    "debounce(消息防抖)",
-                    "mention(提及唤醒)",
-                    "prolong(唤醒延长)",
-                    "wake(智能唤醒)",
-                    "jev(JEV唤醒)",
-                    "silence(沉默检测)"
+                    "block",
+                    "command",
+                    "debounce",
+                    "mention",
+                    "prolong",
+                    "wake",
+                    "jev",
+                    "silence"
+                ],
+                "labels": [
+                    "阻塞判断",
+                    "指令屏蔽",
+                    "消息防抖",
+                    "提及唤醒",
+                    "唤醒延长",
+                    "智能唤醒",
+                    "JEV唤醒",
+                    "沉默检测"
                 ],
                 "default": [
-                    "block(阻塞判断)",
-                    "command(指令屏蔽)",
-                    "debounce(消息防抖)",
-                    "mention(提及唤醒)",
-                    "prolong(唤醒延长)",
-                    "wake(智能唤醒)",
-                    "jev(JEV唤醒)",
-                    "silence(沉默检测)"
+                    "block",
+                    "command",
+                    "debounce",
+                    "mention",
+                    "prolong",
+                    "wake",
+                    "jev",
+                    "silence"
                 ]
             },
             "whitelist": {
@@ -40,20 +51,31 @@
                 "description": "白名单作用的步骤",
                 "hint": "命中白名单后，这些步骤会跳过处理",
                 "type": "list",
+                "render_type": "checkbox",
                 "options": [
-                    "block(阻塞判断)",
-                    "command(指令屏蔽)",
-                    "debounce(消息防抖)",
-                    "mention(提及唤醒)",
-                    "prolong(唤醒延长)",
-                    "wake(智能唤醒)",
-                    "jev(JEV唤醒)",
-                    "silence(沉默检测)"
+                    "block",
+                    "command",
+                    "debounce",
+                    "mention",
+                    "prolong",
+                    "wake",
+                    "jev",
+                    "silence"
+                ],
+                "labels": [
+                    "阻塞判断",
+                    "指令屏蔽",
+                    "消息防抖",
+                    "提及唤醒",
+                    "唤醒延长",
+                    "智能唤醒",
+                    "JEV唤醒",
+                    "沉默检测"
                 ],
                 "default": [
-                    "block(阻塞判断)",
-                    "command(指令屏蔽)",
-                    "silence(沉默检测)"
+                    "block",
+                    "command",
+                    "silence"
                 ]
             },
             "blacklist": {
@@ -67,26 +89,38 @@
                 "description": "黑名单作用的步骤",
                 "hint": "命中黑名单后，这些步骤会跳过处理",
                 "type": "list",
+                "render_type": "checkbox",
                 "options": [
-                    "block(阻塞判断)",
-                    "command(指令屏蔽)",
-                    "debounce(消息防抖)",
-                    "mention(提及唤醒)",
-                    "prolong(唤醒延长)",
-                    "wake(智能唤醒)",
-                    "jev(JEV唤醒)",
-                    "silence(沉默检测)"
+                    "block",
+                    "command",
+                    "debounce",
+                    "mention",
+                    "prolong",
+                    "wake",
+                    "jev",
+                    "silence"
+                ],
+                "labels": [
+                    "阻塞判断",
+                    "指令屏蔽",
+                    "消息防抖",
+                    "提及唤醒",
+                    "唤醒延长",
+                    "智能唤醒",
+                    "JEV唤醒",
+                    "沉默检测"
                 ],
                 "default": [
-                    "mention(提及唤醒)",
-                    "prolong(唤醒延长)",
-                    "wake(智能唤醒)",
-                    "jev(JEV唤醒)"
+                    "mention",
+                    "prolong",
+                    "wake",
+                    "jev"
                 ]
             }
         }
     },
     "block": {
+        "collapsed": true,
         "description": "【阻塞判断】",
         "hint": "第一步，依次检查唤醒冷却、屏蔽用户、QQ机器人、复读和屏蔽词；命中后立即停止",
         "type": "object",
@@ -130,6 +164,7 @@
         }
     },
     "command": {
+        "collapsed": true,
         "description": "【指令屏蔽】",
         "hint": "第二步，命中屏蔽规则后立即停止；允许的前缀指令及前缀 LLM 消息在冷却检查通过后才标记唤醒，避免自身冷却误拦截",
         "type": "object",
@@ -184,6 +219,7 @@
         }
     },
     "debounce": {
+        "collapsed": true,
         "description": "【消息防抖】",
         "hint": "第三步，尝试合并已有窗口内的连续消息，再进入提及唤醒；窗口内的后续消息也需通过唤醒冷却检查。各唤醒阶段标记唤醒时，满足防抖条件即可开启监听窗口。",
         "type": "object",
@@ -215,20 +251,27 @@
                 "hint": "可多选，默认选择普通消息、艾特 Bot 消息和引用 Bot 消息。已唤醒的消息属于勾选类型时，可开启防抖监听窗口；按命令、艾特 Bot、引用 Bot、普通消息的优先级归类。此选项只决定哪些消息能开启窗口，窗口内的后续消息仍按原规则合并。留空时不开启窗口。",
                 "type": "list",
                 "options": [
-                    "normal(普通消息)",
-                    "at(艾特Bot消息)",
-                    "reply(引用Bot消息)",
-                    "command(命令消息)"
+                    "normal",
+                    "at",
+                    "reply",
+                    "command"
+                ],
+                "labels": [
+                    "普通消息",
+                    "艾特Bot消息",
+                    "引用Bot消息",
+                    "命令消息"
                 ],
                 "default": [
-                    "normal(普通消息)",
-                    "at(艾特Bot消息)",
-                    "reply(引用Bot消息)"
+                    "normal",
+                    "at",
+                    "reply"
                 ]
             }
         }
     },
     "mention": {
+        "collapsed": true,
         "description": "【提及唤醒】",
         "hint": "第四步，处理艾特、引用和唤醒词；命中后标记唤醒并继续后续步骤，唤醒延长和 JEV 跳过已唤醒消息",
         "type": "object",
@@ -269,6 +312,7 @@
         }
     },
     "prolong": {
+        "collapsed": true,
         "description": "【唤醒延长】",
         "hint": "第五步，由选中的明确唤醒方式激活延长资格，在时长和次数限制内延续对话",
         "type": "object",
@@ -278,16 +322,22 @@
                 "hint": "可多选，默认全选。选中的方式可激活或重置延长资格及次数，其回复会刷新延长窗口。其他方式（包括智能唤醒和 JEV）不会激活或刷新；唤醒词包含通用和管理员专属唤醒词。留空时不激活延长。",
                 "type": "list",
                 "options": [
-                    "prefix(前缀唤醒)",
-                    "at(艾特唤醒)",
-                    "reply(引用唤醒)",
-                    "keyword(唤醒词唤醒)"
+                    "prefix",
+                    "at",
+                    "reply",
+                    "keyword"
+                ],
+                "labels": [
+                    "前缀唤醒",
+                    "艾特唤醒",
+                    "引用唤醒",
+                    "唤醒词唤醒"
                 ],
                 "default": [
-                    "prefix(前缀唤醒)",
-                    "at(艾特唤醒)",
-                    "reply(引用唤醒)",
-                    "keyword(唤醒词唤醒)"
+                    "prefix",
+                    "at",
+                    "reply",
+                    "keyword"
                 ]
             },
             "seconds": {
@@ -315,6 +365,7 @@
         }
     },
     "wake": {
+        "collapsed": true,
         "description": "【智能唤醒】",
         "hint": "第六步，先检查已有沉默状态，延长已命中时跳过其余判断，否则依次尝试相关性、答疑、无聊、兴趣和概率唤醒",
         "type": "object",
@@ -386,6 +437,7 @@
         }
     },
     "jev": {
+        "collapsed": true,
         "description": "【JEV唤醒】",
         "hint": "第七步，仅对尚未唤醒的普通群聊消息结合上下文判定；跳过指令和防抖续发消息",
         "type": "object",
@@ -456,6 +508,7 @@
         }
     },
     "silence": {
+        "collapsed": true,
         "description": "【沉默检测】",
         "hint": "第八步，仅对已标记唤醒的消息检测闭嘴、辱骂和人机信号",
         "type": "object",
